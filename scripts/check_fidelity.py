@@ -11,13 +11,15 @@ manifest=json.loads((ROOT/'content/source-manifest.json').read_text())
 sources={item['repo']+'/'+f['path']:(ROOT/'content/upstream'/item['repo']/f['path']).read_text() for item in manifest['repositories'] for f in item['files'] if f['path'].lower().endswith('.md')}
 raw=json.loads(subprocess.run(['node','scripts/render-markdown.mjs'],input=json.dumps(sources),text=True,capture_output=True,check=True,cwd=ROOT).stdout)
 documents={k:html.fragment_fromstring(v,create_parent='div') for k,v in raw.items()}
-# Ignore only the decorative badge separator removed from public presentation.
+# Ignore only the shields.io badge separator removed from public presentation.
 for document in documents.values():
  for img in document.xpath('.//img'):
-  if 'img.shields.io/' in img.get('src','') and not img.get('alt'):
+  if 'img.shields.io/' in img.get('src',''):
    previous=img.getprevious()
    if previous is not None and previous.tail:
-    previous.tail=re.sub(r'\s*\|\s*$', '', previous.tail)
+    previous.tail=re.sub(r'\s*(?:\||-)\s*$', '', previous.tail)
+   elif previous is None and img.getparent().text:
+    img.getparent().text=re.sub(r'\s*(?:\||-)\s*$', '', img.getparent().text)
 actual={key:[] for key in sources}
 for page in (ROOT/'public').rglob('*.html'):
  doc=html.parse(str(page))

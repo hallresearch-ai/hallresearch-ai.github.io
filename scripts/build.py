@@ -102,10 +102,14 @@ def init_sources():
                 img.set('loading', 'lazy')
                 img.set('alt', img.get('alt', ''))
         for badge in list(doc.xpath('.//span[@class="badge"]')):
+            previous = badge.getprevious()
+            if previous is not None and previous.tail:
+                # A pipe or hyphen in the Markdown separates the linked title
+                # from its shields.io badge; CSS supplies the website spacing.
+                previous.tail = re.sub(r'\s*(?:\||-)\s*$', '', previous.tail)
+            elif previous is None and badge.getparent().text:
+                badge.getparent().text = re.sub(r'\s*(?:\||-)\s*$', '', badge.getparent().text)
             if not badge.text:
-                previous = badge.getprevious()
-                if previous is not None and previous.tail:
-                    previous.tail = re.sub(r'\s*\|\s*$', '', previous.tail)
                 if badge.tail:
                     if previous is not None: previous.tail = (previous.tail or '') + badge.tail
                     else: badge.getparent().text = (badge.getparent().text or '') + badge.tail
