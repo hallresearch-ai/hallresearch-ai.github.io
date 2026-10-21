@@ -12,7 +12,7 @@ const server=spawn('python3',['scripts/preview.py','--port',String(port),'--dire
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('exit',code=>reject(new Error(`Preview server exited ${code}`)));});
 let browser;
 const results={pages:[],searches:[],keyboard:[],errors:[],accessibility:[],subpath:basePath,viewports:[1440,1280,768,375,320]};
-const samples=['index.html','governance/government-and-multilateral-ai-policy-guidance.html','assessment/technical-resources.html','guides/index.html','cite.html','search.html'];
+const samples=['index.html','governance/government-and-multilateral-ai-policy-guidance.html','governance/ai-incidents-and-accountability.html','governance/ai-labor-and-social-impact.html','assessment/technical-resources.html','guides/index.html','cite.html','search.html'];
 function pages(folder){return fs.readdirSync(folder,{withFileTypes:true}).flatMap(x=>x.isDirectory()?pages(path.join(folder,x.name)):x.name.endsWith('.html')?[path.relative(directory,path.join(folder,x.name)).replaceAll(path.sep,'/')]:[]);}
 try {
  browser=await chromium.launch({...(executablePath?{executablePath}:{}),headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
@@ -37,7 +37,7 @@ try {
    results.accessibility.push({route,width:375,...mobileA});
    await page.screenshot({path:path.join(root,'verification',route.replaceAll('/','-')+'-mobile.png')});
    await page.setViewportSize({width:1440,height:1000});
-   if(route==='index.html' || route==='guides/index.html')await page.screenshot({path:path.join(root,'verification',route.replaceAll('/','-')+'-desktop.png')});
+   if(route==='index.html' || route==='guides/index.html' || route==='governance/ai-incidents-and-accountability.html' || route==='governance/ai-labor-and-social-impact.html')await page.screenshot({path:path.join(root,'verification',route.replaceAll('/','-')+'-desktop.png')});
   }
   console.log('Checked '+route);
  }

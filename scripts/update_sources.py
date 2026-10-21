@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Refresh public, commit-pinned HallResearch.ai source snapshots (stdlib only)."""
+import argparse
 import concurrent.futures
 import datetime as dt
 import hashlib
@@ -15,6 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'content' / 'upstream'
 REQUIRED = ['.github', 'ai_governance_policy_resources',
             'ai_assessment_implementation_resources', 'ai_research_guides']
+
+def arguments():
+    parser = argparse.ArgumentParser(description='Refresh reviewed HallResearch.ai source snapshots.')
+    parser.add_argument('--repo', action='append', choices=REQUIRED, dest='repos',
+                        help='Refresh only this repository. Repeat to select more than one; omit to refresh all.')
+    return parser.parse_args()
 
 def get(url):
     request = urllib.request.Request(url, headers={
@@ -79,26 +86,52 @@ def fetch_repo(repo, destination):
             'default_branch': branch, 'archived': repo['archived'], 'files': files}
 
 def main():
+    args = arguments()
+    names = list(dict.fromkeys(args.repos or REQUIRED))
     org_url = 'https://api.github.com/orgs/hallresearch-ai/repos?per_page=100&type=public'
     repos = json.loads(get(org_url))
     if len(repos) == 100:
         raise RuntimeError('Organization pagination required; refuse an incomplete inventory')
     staging = Path(tempfile.mkdtemp(prefix='upstream-refresh-', dir=ROOT / 'content'))
     by_name = {r['name']: r for r in repos}
-    missing = set(REQUIRED) - by_name.keys()
+    missing = set(names) - by_name.keys()
     if missing:
+        shutil.rmtree(staging)
         raise RuntimeError(f'Required repositories missing: {missing}')
-    names = REQUIRED
-    save_json(staging / 'organization-repositories.json', [{k: by_name[name].get(k) for k in ('name', 'html_url', 'description', 'archived', 'default_branch')} for name in names])
+    manifest_path = ROOT / 'content' / 'source-manifest.json'
+    previous_manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
+    if args.repos and (not previous_manifest or not DEST.exists()):
+        shutil.rmtree(staging)
+        raise RuntimeError('A selective refresh requires an existing complete snapshot and manifest')
+    if args.repos:
+        shutil.copytree(DEST, staging, dirs_exist_ok=True)
+        for name in names:
+            shutil.rmtree(staging / name, ignore_errors=True)
+    checked_at = dt.datetime.now(dt.timezone.utc).isoformat()
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             snapshots = list(pool.map(lambda repo: fetch_repo(repo, staging), [by_name[n] for n in names]))
     except Exception:
         shutil.rmtree(staging)
         raise
-    manifest = {'checked_at_utc': dt.datetime.now(dt.timezone.utc).isoformat(),
+    for snapshot in snapshots:
+        snapshot['checked_at_utc'] = checked_at
+    if previous_manifest and args.repos:
+        combined = {item['repo']: item for item in previous_manifest['repositories']}
+        for item in combined.values():
+            item.setdefault('checked_at_utc', previous_manifest['checked_at_utc'])
+        combined.update({item['repo']: item for item in snapshots})
+        snapshots = [combined[name] for name in REQUIRED]
+    existing_inventory_path = DEST / 'organization-repositories.json'
+    existing_inventory = json.loads(existing_inventory_path.read_text()) if existing_inventory_path.exists() else []
+    inventory = {item['name']: item for item in existing_inventory}
+    for name in names:
+        inventory[name] = {k: by_name[name].get(k) for k in ('name', 'html_url', 'description', 'archived', 'default_branch')}
+    inventory_order = [item['name'] for item in existing_inventory if item['name'] in inventory]
+    inventory_order.extend(name for name in REQUIRED if name in inventory and name not in inventory_order)
+    save_json(staging / 'organization-repositories.json', [inventory[name] for name in inventory_order])
+    manifest = {'checked_at_utc': checked_at,
                 'authority': 'https://github.com/hallresearch-ai', 'repositories': snapshots}
-    manifest_path = ROOT / 'content' / 'source-manifest.json'
     temporary_manifest = manifest_path.with_suffix('.json.tmp')
     save_json(temporary_manifest, manifest)
     backup = ROOT / 'content/upstream-previous'
@@ -107,7 +140,7 @@ def main():
     os.replace(staging, DEST)
     os.replace(temporary_manifest, manifest_path)
     if backup.exists(): shutil.rmtree(backup)
-    print('All authoritative source snapshots refreshed.', flush=True)
+    print('Authoritative source snapshots refreshed: ' + ', '.join(names), flush=True)
 
 if __name__ == '__main__':
     main()

@@ -1,8 +1,8 @@
 {
   "source_documents": 8,
-  "text_blocks": 3229,
+  "text_blocks": 3276,
   "code_blocks": 5,
-  "external_links": 2441,
+  "external_links": 2486,
   "missing_text_blocks": 0,
   "missing_code_blocks": 0,
   "missing_external_links": 0,
@@ -36,9 +36,9 @@
     },
     {
       "source_document": "ai_governance_policy_resources/README.md",
-      "source_text_blocks": 1722,
+      "source_text_blocks": 1769,
       "source_code_blocks": 0,
-      "source_external_links": 1529,
+      "source_external_links": 1574,
       "missing_text_blocks": [],
       "missing_code_blocks": [],
       "missing_external_links": []

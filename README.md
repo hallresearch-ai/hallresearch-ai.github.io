@@ -51,6 +51,14 @@ python3 scripts/check_fidelity.py
 
 The updater obtains current commit IDs and complete repository trees for the three Library collections and organization profile, then downloads their authoritative Markdown and license files. Refreshes are staged before replacing the snapshots. Review source changes before committing and publishing them; the deploy workflow intentionally uses reviewed snapshots rather than fetching editorial changes during deployment.
 
+To refresh only one source repository while preserving the other reviewed snapshots, use the repeatable `--repo` option:
+
+```bash
+python3 scripts/update_sources.py --repo ai_governance_policy_resources
+```
+
+The manifest records the refresh date for each repository so selectively updated pages retain accurate provenance.
+
 The three broad source locations are:
 
 - <https://github.com/hallresearch-ai/ai_governance_policy_resources>

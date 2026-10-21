@@ -107,10 +107,50 @@
       "heading": "AI Incidents and Accountability"
     },
     {
+      "route": "governance/ai-incidents-and-accountability.html",
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "route": "governance/ai-incidents-and-accountability.html",
+      "width": 768,
+      "viewport": 768
+    },
+    {
+      "route": "governance/ai-incidents-and-accountability.html",
+      "width": 375,
+      "viewport": 375
+    },
+    {
+      "route": "governance/ai-incidents-and-accountability.html",
+      "width": 320,
+      "viewport": 320
+    },
+    {
       "route": "governance/ai-labor-and-social-impact.html",
       "width": 1440,
       "viewport": 1440,
       "heading": "AI, Labor, and Social Impact"
+    },
+    {
+      "route": "governance/ai-labor-and-social-impact.html",
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "route": "governance/ai-labor-and-social-impact.html",
+      "width": 768,
+      "viewport": 768
+    },
+    {
+      "route": "governance/ai-labor-and-social-impact.html",
+      "width": 375,
+      "viewport": 375
+    },
+    {
+      "route": "governance/ai-labor-and-social-impact.html",
+      "width": 320,
+      "viewport": 320
     },
     {
       "route": "governance/archived-governance-materials.html",
@@ -298,7 +338,7 @@
     },
     {
       "query": "AI incidents",
-      "status": "60 results. Showing 30.",
+      "status": "74 results. Showing 30.",
       "count": 30,
       "destinations": [
         "http://127.0.0.1:8766/governance/ai-incidents-and-accountability.html",
@@ -310,7 +350,7 @@
     },
     {
       "query": "labor",
-      "status": "243 results. Showing 30.",
+      "status": "274 results. Showing 30.",
       "count": 30,
       "destinations": [
         "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html",
@@ -530,6 +570,12 @@
       ]
     },
     {
+      "route": "governance/ai-incidents-and-accountability.html",
+      "width": 375,
+      "violations": [],
+      "incomplete": []
+    },
+    {
       "route": "governance/ai-labor-and-social-impact.html",
       "width": 1440,
       "violations": [],
@@ -539,6 +585,12 @@
           "nodes": 1
         }
       ]
+    },
+    {
+      "route": "governance/ai-labor-and-social-impact.html",
+      "width": 375,
+      "violations": [],
+      "incomplete": []
     },
     {
       "route": "governance/archived-governance-materials.html",

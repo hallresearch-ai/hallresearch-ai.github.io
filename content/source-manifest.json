@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-05T01:04:10.023113+00:00",
+  "checked_at_utc": "2026-10-21T15:18:49.727775+00:00",
   "authority": "https://github.com/hallresearch-ai",
   "repositories": [
     {
@@ -15,40 +15,42 @@
           "sha256": "79d7dbb43dbb07c9e50ce53eeab55bd0ea9099e8b2007e42113f1ebe9fbc9718",
           "bytes": 13884
         }
-      ]
+      ],
+      "checked_at_utc": "2026-10-05T01:04:10.023113+00:00"
     },
     {
       "repo": "ai_governance_policy_resources",
-      "commit": "c49c0d71b44cd7c6b9446346d32c2c13061e9649",
-      "commit_date": "2026-09-28T02:47:37Z",
+      "commit": "2a4b148dc80a4718c10058991bb5bcd4e398b885",
+      "commit_date": "2026-10-21T13:58:25Z",
       "default_branch": "main",
       "archived": false,
       "files": [
         {
           "path": "Code-of-Conduct.md",
-          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/c49c0d71b44cd7c6b9446346d32c2c13061e9649/Code-of-Conduct.md",
+          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/2a4b148dc80a4718c10058991bb5bcd4e398b885/Code-of-Conduct.md",
           "sha256": "74c68e34dcb32d1f72462875f41b31e43b8a896db416705c652e21f04ca9a629",
           "bytes": 2861
         },
         {
           "path": "Contributing.md",
-          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/c49c0d71b44cd7c6b9446346d32c2c13061e9649/Contributing.md",
+          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/2a4b148dc80a4718c10058991bb5bcd4e398b885/Contributing.md",
           "sha256": "1570bcc3e5ab42ef32b98270f0c1c8d2159e31e274f8ff1617dc8c33020e2cb7",
           "bytes": 1791
         },
         {
           "path": "LICENSE",
-          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/c49c0d71b44cd7c6b9446346d32c2c13061e9649/LICENSE",
+          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/2a4b148dc80a4718c10058991bb5bcd4e398b885/LICENSE",
           "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
           "bytes": 18656
         },
         {
           "path": "README.md",
-          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/c49c0d71b44cd7c6b9446346d32c2c13061e9649/README.md",
-          "sha256": "c74bca07f7fd9de30a5e756936a129014dc29e5dd4eca4f1e06f6f0f15db1e8a",
-          "bytes": 307845
+          "source_url": "https://raw.githubusercontent.com/hallresearch-ai/ai_governance_policy_resources/2a4b148dc80a4718c10058991bb5bcd4e398b885/README.md",
+          "sha256": "bde1c87022de7f8fb322d762718aab75bd0982a5b21a9c1b1c100eb4ffcbc1d2",
+          "bytes": 314537
         }
-      ]
+      ],
+      "checked_at_utc": "2026-10-21T15:18:49.727775+00:00"
     },
     {
       "repo": "ai_assessment_implementation_resources",
@@ -81,7 +83,8 @@
           "sha256": "b7fc329337eff922ec68577df2c1e4b4c31d2d9a61b23ed14bd1cc2bf9de1aff",
           "bytes": 181665
         }
-      ]
+      ],
+      "checked_at_utc": "2026-10-05T01:04:10.023113+00:00"
     },
     {
       "repo": "ai_research_guides",
@@ -96,7 +99,8 @@
           "sha256": "7d697f5d152f65fcc14105f3d8f0b68ad60542b845fc638a670e9e0e0eaf1d18",
           "bytes": 8872
         }
-      ]
+      ],
+      "checked_at_utc": "2026-10-05T01:04:10.023113+00:00"
     }
   ]
 }
