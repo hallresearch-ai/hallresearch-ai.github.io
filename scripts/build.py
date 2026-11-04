@@ -266,6 +266,33 @@ def sidebar(label, links, on_page=None):
 def about_sidebar(current):
     return sidebar('About the Library', [(t, p, p == current) for t,p in [('About', 'about.html'), ('Library overview', 'library-overview.html'), ('Methodology', 'methodology.html'), ('How to cite', 'cite.html')]])
 
+def citation_examples():
+    library_url = SITE_URL or CONFIG['site_url'].rstrip('/')
+    works = [
+        ('HallResearch.ai Library', library_url + '/', 'hall_atherton_hallresearch_ai_library_2026', False),
+        ('HallResearch.ai Library of AI Governance and Policy Resources', 'https://github.com/hallresearch-ai/ai_governance_policy_resources', 'hall_atherton_ai_governance_policy_resources_2026', True),
+        ('HallResearch.ai Library of AI Assessment and Implementation Resources', 'https://github.com/hallresearch-ai/ai_assessment_implementation_resources', 'hall_atherton_ai_assessment_implementation_resources_2026', True),
+        ('HallResearch.ai AI Research Guides', 'https://github.com/hallresearch-ai/ai_research_guides', 'hall_atherton_ai_research_guides_2026', True),
+    ]
+    body = '<p class="notice">Replace the bracketed access date with the date you consulted the Library.</p>'
+    for index, (title, url, key, github) in enumerate(works):
+        body += f'<h2>{esc("Citing the main Library" if index == 0 else title)}</h2>'
+        publication = '<em>GitHub</em>, HallResearch.ai' if github else '<em>HallResearch.ai</em>'
+        body += f'<h3>MLA</h3><p>Hall, Patrick, and Daniel Atherton. “{esc(title)}.” {publication}, 2026, <a href="{esc(url)}">{esc(url)}</a>. Accessed [day month year].</p>'
+        body += f'<h3>APA</h3><p>Hall, P., &amp; Atherton, D. (2026). <em>{esc(title)}</em>. HallResearch.ai. <a href="{esc(url)}">{esc(url)}</a></p>'
+        body += f'<h3>Chicago</h3><p>Hall, Patrick, and Daniel Atherton. “{esc(title)}.” HallResearch.ai. Accessed [month day, year]. <a href="{esc(url)}">{esc(url)}</a>.</p>'
+        body += f'<h3>ACM</h3><p>Patrick Hall and Daniel Atherton. 2026. {esc(title)}. HallResearch.ai. Retrieved [month day, year] from <a href="{esc(url)}">{esc(url)}</a>.</p>'
+        bibtex = f'''@misc{{{key},
+  author = {{Hall, Patrick and Atherton, Daniel}},
+  title = {{{title}}},
+  year = {{2026}},
+  publisher = {{HallResearch.ai}},
+  url = {{{url}}},
+  note = {{Accessed: YYYY-MM-DD}}
+}}'''
+        body += f'<h3>BibTeX</h3><pre tabindex="0"><code class="language-bibtex">{esc(bibtex)}</code></pre>'
+    return body
+
 def build_branches():
     for repo, (area, title, description) in BRANCHES.items():
         key = repo + '/README.md'; intro, all_sections = parts(DOCUMENTS[key])
@@ -285,8 +312,6 @@ def build_branches():
             raw = source_fragment(s['nodes'], key, remove_title=True)
             doc = fragment(raw)
             headings = [(text(h), h.get('id'), int(h.tag[1])) for h in doc.xpath('.//h2|.//h3')]
-            if area == 'governance' and len(headings) > 70:
-                headings = [h for h in headings if h[2] == 2]
             nav = sidebar(title, [('Branch overview', area + '/index.html', False)] + [(a,b,b==url) for a,b in page_links], headings)
             body = head(st, '', 'Archived collection' if 'Archived' in st else title, [(title, area + '/index.html'), (st,None)], s['id'])
             body += '<div class="content-layout">' + nav + '<article class="prose">'
@@ -335,27 +360,29 @@ def build_extra_documents():
 
 def build_about():
     key='.github/profile/README.md'; intro,sections=parts(DOCUMENTS[key]); by_title={s['title']:s for s in sections}
-    overview=head('HallResearch.ai Library','The complete Library overview, with its philosophy, organization, maintenance notes, and suggested citations.','About the Library',[('About','about.html'),('Library overview',None)])
+    overview=head('HallResearch.ai Library','The complete Library overview, including its collections, organization, maintenance, and citation guidance.','About the Library',[('About','about.html'),('Library overview',None)])
     overview+='<div class="content-layout">'+about_sidebar('library-overview.html')+'<article class="prose">'+source_fragment(list(DOCUMENTS[key]),key,remove_title=True)+provenance(key)+'</article></div>'
-    add_page('library-overview.html','HallResearch.ai Library overview','The authoritative Library overview, including its three collections, philosophy, maintenance, and citations.',overview,'about')
+    add_page('library-overview.html','HallResearch.ai Library overview','The authoritative Library overview, including its collections, organization, maintenance, and citation guidance.',overview,'about')
     nodes=[]
-    for section_title in ['Library Philosophy','Repository Organization','Legacy Note','Maintenance Note']:nodes.extend(by_title[section_title]['nodes'])
+    about_sections = ['About the Library','Maintenance and contributions'] if 'About the Library' in by_title else ['Library Philosophy','Repository Organization','Legacy Note','Maintenance Note']
+    for section_title in about_sections:nodes.extend(by_title[section_title]['nodes'])
     about=head('A working research library.','A public collection maintained by Patrick Hall and Daniel Atherton, with curation sponsored by HallResearch.ai.','About the Library',[('About',None)])
     about+='<div class="content-layout">'+about_sidebar('about.html')+'<article class="prose">'+source_fragment(nodes,key)+'<h2>Contribute to the Library</h2><p>Suggestions, corrections, and additions are welcome through the relevant repository.</p><ul>'
     for repo,(area,label,_) in BRANCHES.items():
         about+=f'<li><a href="{area}/contributing.html">{esc(label)}: contribution guidelines</a> · <a href="{area}/code-of-conduct.html">Code of Conduct</a> · <a href="https://github.com/hallresearch-ai/{repo}/issues">Report a correction on GitHub</a></li>'
     about+='</ul><p><a href="library-overview.html">Read the complete Library overview</a>.</p>'+provenance(key)+'</article></div>'
     add_page('about.html','About the Library','Library philosophy, organization, credits, sponsorship, maintenance, AI disclosure, and contribution guidance.',about,'about')
-    citation=by_title['Suggested Citation']['nodes'][1:]
     body=head('How to cite the Library','Use the main Library citation or the citation for the specific branch you used. Update access dates to match your own use.','Citation guidance',[('About','about.html'),('How to cite',None)])
-    body+='<div class="content-layout">'+about_sidebar('cite.html')+'<article class="prose">'+source_fragment(citation,key,citations=True)+provenance(key)+'</article></div>'
-    add_page('cite.html','How to cite the Library','Source-preserved MLA, APA, Chicago, ACM, and BibTeX citation examples for the Library and each main branch.',body,'about')
+    citation_title = 'Citation' if 'Citation' in by_title else 'Suggested Citation'
+    citation_intro = by_title[citation_title]['nodes'][1:2]
+    body+='<div class="content-layout">'+about_sidebar('cite.html')+'<article class="prose">'+source_fragment(citation_intro,key,citations=True)+citation_examples()+provenance(key)+'</article></div>'
+    add_page('cite.html','How to cite the Library','MLA, APA, Chicago, ACM, and BibTeX citation examples for the Library and each main branch.',body,'about')
     body=head('How the Library is maintained','The website presents the research collection maintained in HallResearch.ai’s public repositories.','Curation and publishing',[('About','about.html'),('Methodology',None)])
-    body+='<div class="content-layout">'+about_sidebar('methodology.html')+'''<article class="prose"><h2>Source of truth</h2><p>The three main GitHub repositories remain authoritative. The website preserves their editorial text and resource links while adding browsing, cross-links, and search.</p><h2>Curation</h2><p>The Library is maintained as an ongoing public resource. Suggestions, corrections, and additions continue through the relevant repository’s issue tracker or pull request process. The Library’s <a href="about.html#maintenance-note">maintenance note</a> includes its AI-assistance disclosure.</p><h2>Publication status</h2><p>Archived collections remain labelled. AI Research Guides are clearly marked as coming soon: their planned catalog is visible, but guide content is not yet available.</p><h2>Search</h2><p>Search covers the Governance and Assessment collections and the Research Guide catalog. Results identify their Library context, link to the matching item on the site, and provide the resource’s original URL. Archived items can be filtered separately.</p><h2>Source freshness</h2>'''+f'<p>Source repositories may be refreshed independently. The latest snapshot update was {CHECKED} (UTC), and each source page records its repository’s snapshot date. Subsequent repository changes will appear after the relevant source is updated. See the <a href="library-overview.html">Library overview</a> for scope and maintenance information.</p><h2>Website adaptation</h2><p>This website uses automated tooling to inspect and transform public source files. The source repositories’ own editorial disclosures are preserved; website navigation and orientation text are presentation additions.</p></article></div>'
+    body+='<div class="content-layout">'+about_sidebar('methodology.html')+'''<article class="prose"><h2>Source of truth</h2><p>The three main GitHub repositories remain authoritative. The website preserves their editorial text and resource links while adding browsing, cross-links, and search.</p><h2>Curation</h2><p>The Library is maintained as an ongoing public resource. Suggestions, corrections, and additions continue through the relevant repository’s issue tracker or pull request process. The Library’s <a href="about.html#maintenance-and-contributions">maintenance and contributions note</a> includes its AI-assistance disclosure.</p><h2>Publication status</h2><p>Archived collections remain labelled. AI Research Guides are clearly marked as coming soon: their planned catalog is visible, but guide content is not yet available.</p><h2>Search</h2><p>Search covers the Governance and Assessment collections and the Research Guide catalog. Results identify their Library context, link to the matching item on the site, and provide the resource’s original URL. Archived items can be filtered separately.</p><h2>Source freshness</h2>'''+f'<p>Source repositories may be refreshed independently. The latest snapshot update was {CHECKED} (UTC), and each source page records its repository’s snapshot date. Subsequent repository changes will appear after the relevant source is updated. See the <a href="library-overview.html">Library overview</a> for scope and maintenance information.</p><h2>Website adaptation</h2><p>This website uses automated tooling to inspect and transform public source files. The source repositories’ own editorial disclosures are preserved; website navigation and orientation text are presentation additions.</p></article></div>'
     add_page('methodology.html','Methodology','The website’s authoritative sources, content preservation, search, publication status, source freshness, and adaptation disclosure.',body,'about')
 
 def build_home():
-    key='.github/profile/README.md'; _,sections=parts(DOCUMENTS[key]); how=next(s for s in sections if s['title']=='How to Use the Library')
+    key='.github/profile/README.md'; _,sections=parts(DOCUMENTS[key]); how=next(s for s in sections if s['title'] in ('How the Library is organized','How to Use the Library'))
     summaries={
         'Institutional AI Governance':'University policies and guidance for teaching.',
         'Government and Multilateral AI Policy Guidance':'National, regional, and international frameworks.',

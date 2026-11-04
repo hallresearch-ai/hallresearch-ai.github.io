@@ -1,6 +1,6 @@
 # Option 2 verification report
 
-Updated October 21, 2026. This is a static research-library website generated from retained HallResearch.ai source snapshots. The governance snapshot was refreshed on October 21, 2026 (UTC); the other reviewed snapshots remain dated October 5, 2026 (UTC).
+Updated November 4, 2026. This is a static research-library website generated from retained HallResearch.ai source snapshots. All four retained repositories were checked on November 4, 2026 (UTC); the organization profile, governance collection, and assessment collection advanced to new commits, while the Research Guides source commit was unchanged.
 
 ## Current presentation
 
@@ -8,16 +8,16 @@ The site presents the governance and assessment collections as its available pub
 
 The Research Guides catalog is explicitly labeled **Coming soon** and **Under construction**. It previews six planned topics but does not link to or generate individual guide pages. Project pages, copied project material, project search entries, and project navigation have been removed.
 
-The governance collection now includes the October 21 source update: 43 additions across language diversity and resource gaps, AI slop and information quality, AI contestability and redress, and measurement critiques. Six existing papers were relocated into Measurement Critiques. AI Contestability and Redress is exposed in page navigation and search as a new subsection.
+The organization profile now uses the revised public-library structure and wording. The governance collection includes expanded national and multilateral policy coverage, with 25 new source headings preserved in the page contents navigation. The assessment collection includes its reorganized guidance and technical-resource taxonomies, including the new framework, assurance, safety, sector, evaluation, lifecycle, monitoring, and observability subsections. These source table-of-contents changes are preserved in both branch indexes and page-level dropdowns.
 
 ## Current checks
 
-- Internal audit: 25 HTML5 documents, 5,662 internal references, 5,019 anchor references, and 2,393 search entries checked, with no errors.
-- Content comparison: all 8 retained source documents are represented, covering 3,276 text blocks, 5 exact code blocks, and 2,486 external-link occurrences. No source text, code, or external links are missing.
-- Browser layout: 57 checks, including every page at 1440px and eight representative pages at 1280, 768, 375, and 320px. The two governance pages affected by this update are included in the representative set. No horizontal overflow or JavaScript errors were found.
-- Automated accessibility: 33 axe runs covering WCAG A/AA rules through 2.2, with zero reported violations. This is automated testing, not a formal accessibility certification.
-- Search and interaction checks cover result navigation, area filtering, pagination, empty results, fetch failure/retry, keyboard skip navigation, mobile menu state and Escape focus, reduced motion, 404 navigation, and no-JavaScript fallbacks.
-- Visual review: the affected governance pages were inspected at desktop and mobile sizes alongside the homepage and Research Guides catalog. The current screenshots are stored in `verification/`.
+- Internal audit: 25 HTML5 documents, 5,989 internal references, 5,353 anchor references, and 2,496 search entries checked, with no errors.
+- Content comparison: all 8 retained source documents are represented, covering 3,496 text blocks, 1 exact source code block, and 2,603 external-link occurrences. No source text, code, or external links are missing.
+- Browser layout: 61 checks, including every page at 1440px and nine representative pages at 1280, 768, 375, and 320px. The restructured governance-policy, assessment-guidance, and technical-resources pages are included in the representative set. No horizontal overflow or JavaScript errors were found.
+- Automated accessibility: 34 axe runs covering WCAG A/AA rules through 2.2, with zero reported violations. This is automated testing, not a formal accessibility certification.
+- Search and interaction checks cover result navigation, updated source contents and section anchors, area filtering, pagination, empty results, fetch failure/retry, keyboard skip navigation, mobile menu state and Escape focus, reduced motion, 404 navigation, and no-JavaScript fallbacks.
+- Visual review: the affected governance, assessment, and citation pages were inspected at mobile sizes alongside the existing desktop checks. The current screenshots are stored in `verification/`.
 
 ## Preview and publication
 

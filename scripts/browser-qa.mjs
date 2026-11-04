@@ -12,7 +12,7 @@ const server=spawn('python3',['scripts/preview.py','--port',String(port),'--dire
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('exit',code=>reject(new Error(`Preview server exited ${code}`)));});
 let browser;
 const results={pages:[],searches:[],keyboard:[],errors:[],accessibility:[],subpath:basePath,viewports:[1440,1280,768,375,320]};
-const samples=['index.html','governance/government-and-multilateral-ai-policy-guidance.html','governance/ai-incidents-and-accountability.html','governance/ai-labor-and-social-impact.html','assessment/technical-resources.html','guides/index.html','cite.html','search.html'];
+const samples=['index.html','governance/government-and-multilateral-ai-policy-guidance.html','governance/ai-incidents-and-accountability.html','governance/ai-labor-and-social-impact.html','assessment/assessment-and-implementation-guidance.html','assessment/technical-resources.html','guides/index.html','cite.html','search.html'];
 function pages(folder){return fs.readdirSync(folder,{withFileTypes:true}).flatMap(x=>x.isDirectory()?pages(path.join(folder,x.name)):x.name.endsWith('.html')?[path.relative(directory,path.join(folder,x.name)).replaceAll(path.sep,'/')]:[]);}
 try {
  browser=await chromium.launch({...(executablePath?{executablePath}:{}),headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
@@ -54,6 +54,18 @@ try {
  const hash=new URL(page.url()).hash.slice(1);
  if(hash&&!await page.evaluate(id=>!!document.getElementById(id),hash))throw new Error('Resource anchor does not exist');
  results.keyboard.push({check:'resource result navigation',passed:true});
+ for(const [route,label] of [
+  ['governance/government-and-multilateral-ai-policy-guidance.html','Argentina'],
+  ['assessment/assessment-and-implementation-guidance.html','Safety, Security, and Incident Response'],
+  ['assessment/technical-resources.html','LLM and Agent Tracing, Evaluation, and Observability']
+ ]) {
+  await page.goto(base+route);
+  const link=page.locator('.local-toc a',{hasText:label}).first();
+  if(!await link.count())throw new Error('Missing local contents entry: '+label);
+  const href=await link.getAttribute('href');
+  if(!href?.startsWith('#')||!await page.locator(href).count())throw new Error('Invalid local contents target: '+label);
+ }
+ results.keyboard.push({check:'updated source contents and section anchors',passed:true});
  await page.goto(base+'search.html?q=labor');await page.waitForSelector('.result');
  const before=await page.locator('.result').count();await page.locator('#more-results').click();
  const after=await page.locator('.result').count();if(after<=before)throw new Error('Search pagination failed');

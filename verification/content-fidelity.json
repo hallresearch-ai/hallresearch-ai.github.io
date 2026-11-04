@@ -1,17 +1,17 @@
 {
   "source_documents": 8,
-  "text_blocks": 3276,
-  "code_blocks": 5,
-  "external_links": 2486,
+  "text_blocks": 3496,
+  "code_blocks": 1,
+  "external_links": 2603,
   "missing_text_blocks": 0,
   "missing_code_blocks": 0,
   "missing_external_links": 0,
   "documents": [
     {
       "source_document": ".github/profile/README.md",
-      "source_text_blocks": 106,
-      "source_code_blocks": 4,
-      "source_external_links": 7,
+      "source_text_blocks": 71,
+      "source_code_blocks": 0,
+      "source_external_links": 20,
       "missing_text_blocks": [],
       "missing_code_blocks": [],
       "missing_external_links": []
@@ -36,9 +36,9 @@
     },
     {
       "source_document": "ai_governance_policy_resources/README.md",
-      "source_text_blocks": 1769,
+      "source_text_blocks": 1922,
       "source_code_blocks": 0,
-      "source_external_links": 1574,
+      "source_external_links": 1640,
       "missing_text_blocks": [],
       "missing_code_blocks": [],
       "missing_external_links": []
@@ -63,9 +63,9 @@
     },
     {
       "source_document": "ai_assessment_implementation_resources/README.md",
-      "source_text_blocks": 1250,
+      "source_text_blocks": 1352,
       "source_code_blocks": 0,
-      "source_external_links": 900,
+      "source_external_links": 938,
       "missing_text_blocks": [],
       "missing_code_blocks": [],
       "missing_external_links": []

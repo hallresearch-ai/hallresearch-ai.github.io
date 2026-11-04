@@ -25,6 +25,26 @@
       "heading": "Assessment and Implementation Guidance"
     },
     {
+      "route": "assessment/assessment-and-implementation-guidance.html",
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "route": "assessment/assessment-and-implementation-guidance.html",
+      "width": 768,
+      "viewport": 768
+    },
+    {
+      "route": "assessment/assessment-and-implementation-guidance.html",
+      "width": 375,
+      "viewport": 375
+    },
+    {
+      "route": "assessment/assessment-and-implementation-guidance.html",
+      "width": 320,
+      "viewport": 320
+    },
+    {
       "route": "assessment/code-of-conduct.html",
       "width": 1440,
       "viewport": 1440,
@@ -329,20 +349,20 @@
       "status": "12 results. Showing 12.",
       "count": 12,
       "destinations": [
-        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-60410d6324b8",
-        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-78acf96c660e",
-        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-4160f9195240",
-        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-fc6e5f9cf994",
-        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-f4bf7d75279f"
+        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-0cd7ae8a65da",
+        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-5e737c577f9d",
+        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-c6209bf74457",
+        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-f81357f6fa57",
+        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-f6b2d9289eff"
       ]
     },
     {
       "query": "AI incidents",
-      "status": "74 results. Showing 30.",
+      "status": "100 results. Showing 30.",
       "count": 30,
       "destinations": [
         "http://127.0.0.1:8766/governance/ai-incidents-and-accountability.html",
-        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-aec71332eb23",
+        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-c6c796dcfa2a",
         "http://127.0.0.1:8766/governance/ai-incidents-and-accountability.html#resource-a0100d9836fe",
         "http://127.0.0.1:8766/governance/ai-incidents-and-accountability.html#resource-4000fbcfdc49",
         "http://127.0.0.1:8766/governance/ai-incidents-and-accountability.html#resource-be8a0e546262"
@@ -350,7 +370,7 @@
     },
     {
       "query": "labor",
-      "status": "274 results. Showing 30.",
+      "status": "275 results. Showing 30.",
       "count": 30,
       "destinations": [
         "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html",
@@ -365,9 +385,9 @@
       "status": "3 results. Showing 3.",
       "count": 3,
       "destinations": [
-        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-cf6fc611557d",
-        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-e81a5488e2dd",
-        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-e10567694ea8"
+        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-1d95414f6679",
+        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-422a4b9b27b6",
+        "http://127.0.0.1:8766/governance/government-and-multilateral-ai-policy-guidance.html#resource-c3485eb175c8"
       ]
     },
     {
@@ -376,10 +396,10 @@
       "count": 30,
       "destinations": [
         "http://127.0.0.1:8766/governance/organizations-bibliographies-and-resource-lists.html#resource-50c1d40162c9",
-        "http://127.0.0.1:8766/assessment/technical-resources.html#resource-0c78bb07fde9",
+        "http://127.0.0.1:8766/assessment/technical-resources.html#resource-456bb104365b",
         "http://127.0.0.1:8766/assessment/education-resources.html#resource-0f8b2214e21c",
         "http://127.0.0.1:8766/governance/organizations-bibliographies-and-resource-lists.html#resource-af959fc082a0",
-        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-804a0006c2b7"
+        "http://127.0.0.1:8766/assessment/assessment-and-implementation-guidance.html#resource-727bb4009776"
       ]
     },
     {
@@ -402,6 +422,10 @@
   "keyboard": [
     {
       "check": "resource result navigation",
+      "passed": true
+    },
+    {
+      "check": "updated source contents and section anchors",
       "passed": true
     },
     {
@@ -472,6 +496,17 @@
       ]
     },
     {
+      "route": "assessment/assessment-and-implementation-guidance.html",
+      "width": 375,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "target-size",
+          "nodes": 1
+        }
+      ]
+    },
+    {
       "route": "assessment/code-of-conduct.html",
       "width": 1440,
       "violations": [],
@@ -537,7 +572,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 292
+          "nodes": 348
         }
       ]
     },
