@@ -125,7 +125,10 @@ def init_sources():
                 p.text = re.sub(r'^\[!\w+\]', kind.title() + '.', p.text, count=1)
                 p.getparent().set('class', 'source-note')
         for a in list(doc.xpath('.//a')):
-            if not a.get('href') and not a.get('id'):
+            if a.get('id') and not a.get('href') and not text(a):
+                ident = a.get('id')
+                a.tag = 'span'; a.attrib.clear(); a.set('id', ident); a.set('class', 'source-anchor')
+            elif not a.get('href') and not a.get('id'):
                 a.tag = 'span'; a.attrib.clear(); a.set('class', 'unavailable-link')
                 a.set('title', 'The upstream document does not supply this link.')
                 NOTES.append({'source': key, 'kind': 'empty upstream link', 'label': text(a)})
@@ -156,9 +159,9 @@ def register_branch_urls():
             page = area + '/' + slug(clean_title(section['title'])) + '.html'
             section['page'] = page
             for node in section['nodes']:
-                for h in [node] + list(node.iterdescendants()):
-                    if h.tag in ('h2', 'h3', 'h4', 'h5', 'h6'):
-                        HEADING_URLS[(key, h.get('id'))] = page + '#' + h.get('id')
+                for element in [node] + list(node.iterdescendants()):
+                    if element.get('id'):
+                        HEADING_URLS[(key, element.get('id'))] = page + '#' + element.get('id')
 
 def source_url(repo, path, image=False):
     sha = REPOS[repo]['commit']

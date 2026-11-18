@@ -229,6 +229,26 @@
       "heading": "Institutional AI Governance"
     },
     {
+      "route": "governance/institutional-ai-governance.html",
+      "width": 1280,
+      "viewport": 1280
+    },
+    {
+      "route": "governance/institutional-ai-governance.html",
+      "width": 768,
+      "viewport": 768
+    },
+    {
+      "route": "governance/institutional-ai-governance.html",
+      "width": 375,
+      "viewport": 375
+    },
+    {
+      "route": "governance/institutional-ai-governance.html",
+      "width": 320,
+      "viewport": 320
+    },
+    {
       "route": "governance/legal-and-regulatory-materials.html",
       "width": 1440,
       "viewport": 1440,
@@ -407,11 +427,11 @@
       "status": "138 results. Showing 30.",
       "count": 30,
       "destinations": [
-        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-8d46ebc6fa82",
-        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-57019d833896",
-        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-09e4811b648c",
-        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-09941d0ece27",
-        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-a5ddb289666b"
+        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-7507e7e1c0dd",
+        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-7c74895ea209",
+        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-62fbef99f1e3",
+        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-dbeaee521b3d",
+        "http://127.0.0.1:8766/governance/institutional-ai-governance.html#resource-a77049f4da17"
       ]
     },
     {
@@ -426,6 +446,10 @@
     },
     {
       "check": "updated source contents and section anchors",
+      "passed": true
+    },
+    {
+      "check": "nested public library contents navigation",
       "passed": true
     },
     {
@@ -572,7 +596,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 348
+          "nodes": 330
         }
       ]
     },
@@ -702,6 +726,12 @@
           "nodes": 1
         }
       ]
+    },
+    {
+      "route": "governance/institutional-ai-governance.html",
+      "width": 375,
+      "violations": [],
+      "incomplete": []
     },
     {
       "route": "governance/legal-and-regulatory-materials.html",

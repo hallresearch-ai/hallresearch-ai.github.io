@@ -12,7 +12,7 @@ const server=spawn('python3',['scripts/preview.py','--port',String(port),'--dire
 await new Promise((resolve,reject)=>{server.stdout.once('data',resolve);server.once('exit',code=>reject(new Error(`Preview server exited ${code}`)));});
 let browser;
 const results={pages:[],searches:[],keyboard:[],errors:[],accessibility:[],subpath:basePath,viewports:[1440,1280,768,375,320]};
-const samples=['index.html','governance/government-and-multilateral-ai-policy-guidance.html','governance/ai-incidents-and-accountability.html','governance/ai-labor-and-social-impact.html','assessment/assessment-and-implementation-guidance.html','assessment/technical-resources.html','guides/index.html','cite.html','search.html'];
+const samples=['index.html','governance/institutional-ai-governance.html','governance/government-and-multilateral-ai-policy-guidance.html','governance/ai-incidents-and-accountability.html','governance/ai-labor-and-social-impact.html','assessment/assessment-and-implementation-guidance.html','assessment/technical-resources.html','guides/index.html','cite.html','search.html'];
 function pages(folder){return fs.readdirSync(folder,{withFileTypes:true}).flatMap(x=>x.isDirectory()?pages(path.join(folder,x.name)):x.name.endsWith('.html')?[path.relative(directory,path.join(folder,x.name)).replaceAll(path.sep,'/')]:[]);}
 try {
  browser=await chromium.launch({...(executablePath?{executablePath}:{}),headless:true,args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
@@ -55,6 +55,7 @@ try {
  if(hash&&!await page.evaluate(id=>!!document.getElementById(id),hash))throw new Error('Resource anchor does not exist');
  results.keyboard.push({check:'resource result navigation',passed:true});
  for(const [route,label] of [
+  ['governance/institutional-ai-governance.html','Canada (Public Libraries)'],
   ['governance/government-and-multilateral-ai-policy-guidance.html','Argentina'],
   ['assessment/assessment-and-implementation-guidance.html','Safety, Security, and Incident Response'],
   ['assessment/technical-resources.html','LLM and Agent Tracing, Evaluation, and Observability']
@@ -66,6 +67,16 @@ try {
   if(!href?.startsWith('#')||!await page.locator(href).count())throw new Error('Invalid local contents target: '+label);
  }
  results.keyboard.push({check:'updated source contents and section anchors',passed:true});
+ await page.goto(base+'governance/index.html');
+ await page.locator('.full-index>summary').click();
+ const libraryDetails=page.locator('.full-index details').filter({hasText:'Browse public library guidance by country and region'}).first();
+ if(!await libraryDetails.count())throw new Error('Missing public library source contents dropdown');
+ await libraryDetails.locator('summary').click();
+ const libraryLink=libraryDetails.getByRole('link',{name:'Canada',exact:true});
+ if(!await libraryLink.count())throw new Error('Missing public library country link');
+ await libraryLink.click();
+ if(!page.url().includes('institutional-ai-governance.html#public-library-guidance-canada')||!await page.locator('#public-library-guidance-canada').count())throw new Error('Public library source contents navigation failed');
+ results.keyboard.push({check:'nested public library contents navigation',passed:true});
  await page.goto(base+'search.html?q=labor');await page.waitForSelector('.result');
  const before=await page.locator('.result').count();await page.locator('#more-results').click();
  const after=await page.locator('.result').count();if(after<=before)throw new Error('Search pagination failed');
