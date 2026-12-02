@@ -739,12 +739,7 @@
       "route": "governance/institutional-ai-governance.html",
       "width": 375,
       "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "nodes": 10
-        }
-      ]
+      "incomplete": []
     },
     {
       "route": "governance/legal-and-regulatory-materials.html",
@@ -775,7 +770,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 7
+          "nodes": 6
         },
         {
           "id": "link-in-text-block",
@@ -790,7 +785,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 13
+          "nodes": 12
         }
       ]
     },

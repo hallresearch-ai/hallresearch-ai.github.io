@@ -76,6 +76,13 @@ try {
  if(await notebookLinks.evaluateAll(nodes=>nodes.some(node=>node.target!=='_blank'||!node.relList.contains('noopener')||!node.relList.contains('noreferrer'))))throw new Error('Research Guide notebook links do not safely open in a new tab');
  if(await page.locator('.guide-table-status',{hasText:'Interactive notebook available'}).count()!==6)throw new Error('Research Guide available-status count is not six');
  if(await page.locator('.guide-table-status',{hasText:'Coming soon'}).count())throw new Error('Research Guide catalog still contains a coming-soon status');
+ const notebookChecklistItem=page.locator('li',{hasText:'Establish public interactive-notebook access'});
+ if(await notebookChecklistItem.locator('.task-status[aria-label="Completed"]').count()!==1)throw new Error('Public notebook access is not completed in the Research Guide checklist');
+ const guideText=await page.locator('article.prose').innerText();
+ for(const stale of ['stable access links are the pieces still being assembled','Our first goal is deliberately modest','before the initial public release','the goal is to make guide pages, source manifests, and interactive research environments openly accessible']) {
+  if(guideText.includes(stale))throw new Error('Stale Research Guide publication text remains: '+stale);
+ }
+ if(!guideText.includes('The initial six notebooks are public.')||!guideText.includes('All six interactive research environments are publicly accessible.'))throw new Error('Updated Research Guide publication status is missing');
  if((await page.locator('#main-navigation').innerText()).includes('Coming soon'))throw new Error('Research Guide navigation still labels the full collection coming soon');
  await page.goto(base+'index.html');
  const homeNotebookLinks=page.locator('.guide-preview h4 a');
