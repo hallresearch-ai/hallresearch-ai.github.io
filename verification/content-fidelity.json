@@ -2,7 +2,7 @@
   "source_documents": 8,
   "text_blocks": 3750,
   "code_blocks": 1,
-  "external_links": 2829,
+  "external_links": 2833,
   "missing_text_blocks": 0,
   "missing_code_blocks": 0,
   "missing_external_links": 0,
@@ -11,7 +11,7 @@
       "source_document": ".github/profile/README.md",
       "source_text_blocks": 71,
       "source_code_blocks": 0,
-      "source_external_links": 24,
+      "source_external_links": 26,
       "missing_text_blocks": [],
       "missing_code_blocks": [],
       "missing_external_links": []
@@ -74,7 +74,7 @@
       "source_document": "ai_research_guides/README.md",
       "source_text_blocks": 79,
       "source_code_blocks": 1,
-      "source_external_links": 5,
+      "source_external_links": 7,
       "missing_text_blocks": [],
       "missing_code_blocks": [],
       "missing_external_links": []

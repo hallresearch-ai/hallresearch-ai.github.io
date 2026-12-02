@@ -51,7 +51,12 @@ async function initializeSearch() {
     const anchor = document.createElement('a'); anchor.textContent = label;
     const url = new URL(href, location.href);
     if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Invalid result URL');
-    anchor.href = url.href; return anchor;
+    anchor.href = url.href;
+    if (url.hostname === 'notebook.google.com') {
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+    }
+    return anchor;
   }
   function render() {
     results.replaceChildren();
@@ -82,7 +87,7 @@ async function initializeSearch() {
       history.replaceState(null, '', location.pathname + (params.size ? '?' + params : ''));
     }
     limit = 30; more.hidden = true;
-    if (!q) { results.replaceChildren(); status.textContent = 'Enter search terms to find resources and preview forthcoming Research Guide topics.'; return; }
+    if (!q) { results.replaceChildren(); status.textContent = 'Enter search terms to find resources and interactive Research Guide notebooks.'; return; }
     matches = searchIndex(index, q, area.value, archived.checked); render();
   }
   async function load() {

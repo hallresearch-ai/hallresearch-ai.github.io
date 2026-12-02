@@ -19,6 +19,8 @@ NOTEBOOK_TITLE_TO_SLUG = {
     'Adversarial Testing for Secure AI Systems': 'adversarial-testing',
     'Evidence for AI Performance and Safety': 'evidence-ai-performance',
     'Learning from AI Failures': 'learning-from-ai-failures',
+    'AI Risk Management & Governance': 'ai-risk-management',
+    'AI and Labor Resources': 'ai-and-labor',
 }
 
 def node_text(node):
@@ -46,7 +48,7 @@ def load_notebook_links():
         entries[slug] = {'title': title, 'url': url}
     expected = set(NOTEBOOK_TITLE_TO_SLUG.values())
     if set(entries) != expected:
-        raise RuntimeError(f'Notebook link set differs from the expected four guides: {sorted(set(entries) ^ expected)}')
+        raise RuntimeError(f'Notebook link set differs from the expected six guides: {sorted(set(entries) ^ expected)}')
     return entries
 
 def display_title(source_title, slug, notebooks):
@@ -67,7 +69,7 @@ def set_title_cell(cell, title, notebook=None):
         cell.remove(child)
     cell.text = None
     if notebook:
-        link = etree.SubElement(cell, 'a', href=notebook['url'], **{'class': 'guide-notebook-link'})
+        link = etree.SubElement(cell, 'a', href=notebook['url'], target='_blank', rel='noopener noreferrer', **{'class': 'guide-notebook-link'})
         link.text = title
     else:
         strong = etree.SubElement(cell, 'strong')
@@ -116,19 +118,19 @@ def apply_notebook_overlay(document, source_key):
             set_title_cell(row_node.findall('td')[1], row['title'], notebooks.get(row['slug']))
         for badge in document.xpath('.//*[contains(concat(" ", normalize-space(@class), " "), " badge ")]'):
             if node_text(badge) == 'Status: Under Construction':
-                badge.text = 'Status: Mixed availability'
+                badge.text = 'Status: Interactive notebooks available'
         for paragraph in document.xpath('.//p'):
             value = node_text(paragraph)
             if 'This repository is under active construction.' in value:
-                replace_contents(paragraph, 'Four interactive notebooks are now available.', 'Open them from the catalog below. Google sign-in may be required. Two additional guides remain under construction.')
+                replace_contents(paragraph, 'All six interactive notebooks are now available.', 'Open them from the catalog below. Google sign-in may be required.')
             elif value.startswith('We are preparing the first public collection'):
-                paragraph.text = 'The first public collection is taking shape. Four interactive notebooks are available now, and the catalog below identifies the two guides still in development.'
+                paragraph.text = 'The initial public collection now includes six interactive notebooks, available from the catalog below.'
             elif value == 'These six guides are being prepared for the initial public release.':
-                paragraph.text = 'Four of these six guides now have interactive notebooks available; two remain in development.'
+                paragraph.text = 'All six guides now have interactive notebooks available.'
             elif 'Interactive access is coming soon.' in value:
-                replace_contents(paragraph, 'Interactive access.', 'Four guide notebooks are available now; the remaining two will be linked as they are completed.')
+                replace_contents(paragraph, 'Interactive access.', 'All six guide notebooks are available now.')
             elif value.startswith('Each title above will eventually link'):
-                paragraph.text = 'Available titles link to their interactive research notebooks. The remaining titles will be linked as their notebooks are completed.'
+                paragraph.text = 'Each title above links to its interactive research notebook.'
     elif source_key == '.github/profile/README.md':
         for heading in document.xpath('.//h3'):
             if node_text(heading) == '03 · AI Research Guides — Coming soon':
@@ -136,9 +138,9 @@ def apply_notebook_overlay(document, source_key):
         for paragraph in document.xpath('.//p'):
             value = node_text(paragraph)
             if value.startswith('The forthcoming Research Guides will provide'):
-                paragraph.text = 'Research Guides provide focused pathways through selected Library materials. Four initial interactive notebooks are now available, with two additional guides still in development.'
+                paragraph.text = 'Research Guides provide focused pathways through selected Library materials. All six initial interactive notebooks are now available.'
             elif 'The AI Research Guides are under construction and have not yet been released.' in value:
-                replace_contents(paragraph, 'Four interactive Research Guide notebooks are available.', 'Two additional guides remain under construction. Google sign-in may be required to open the available notebooks.')
+                replace_contents(paragraph, 'All six interactive Research Guide notebooks are available.', 'Google sign-in may be required to open them.')
             elif value.startswith('Preview the planned Research Guide catalog'):
                 for link in paragraph.xpath('.//a'):
                     link.text = 'Browse the Research Guide catalog →'
@@ -148,6 +150,7 @@ def apply_notebook_overlay(document, source_key):
             if node_text(item).startswith('When released, use AI Research Guides'):
                 item.text = 'Use AI Research Guides for smaller, curated pathways organized around focused research questions.'
         table = profile_guide_table(document)
+        table.xpath('.//thead//th')[0].text = 'Research guide'
         for row, slug in zip(table.xpath('.//tbody/tr'), GUIDE_SLUGS):
             cells = row.findall('td')
             notebook = notebooks.get(slug)
@@ -156,7 +159,7 @@ def apply_notebook_overlay(document, source_key):
                 cells[0].remove(child)
             cells[0].text = None
             if notebook:
-                link = etree.SubElement(cells[0], 'a', href=notebook['url'], **{'class': 'guide-notebook-link'})
+                link = etree.SubElement(cells[0], 'a', href=notebook['url'], target='_blank', rel='noopener noreferrer', **{'class': 'guide-notebook-link'})
                 link.text = title
             else:
                 cells[0].text = title

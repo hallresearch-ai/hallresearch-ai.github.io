@@ -1,8 +1,8 @@
 # HallResearch.ai Library website — Option 2: Research Catalog
 
-This package is a static public interface to the HallResearch.ai Library. It presents **AI Governance and Policy Resources**, **AI Assessment and Implementation Resources**, and a preview of the forthcoming **AI Research Guides**.
+This package is a static public interface to the HallResearch.ai Library. It presents **AI Governance and Policy Resources**, **AI Assessment and Implementation Resources**, and six interactive **AI Research Guide** notebooks.
 
-The complete deployable website is built in `public/`. It includes the two available resource collections, a clearly marked coming-soon Research Guide catalog, and browser search. See `VERIFICATION_REPORT.md` for current QA results and `DESIGN_NOTES.md` for the visual direction.
+The complete deployable website is built in `public/`. It includes the two resource collections, the interactive Research Guide catalog, and browser search. See `VERIFICATION_REPORT.md` for current QA results and `DESIGN_NOTES.md` for the visual direction.
 
 ## Preview the built website
 
@@ -76,12 +76,13 @@ The organization overview comes from `.github/profile/README.md`. `content/sourc
 | `content/source-manifest.json` | Snapshot provenance and integrity hashes; written by the updater |
 | `content/document-map.json` | Generated mapping from source Markdown to public pages |
 | `scripts/build.py` | Page layout, source transformation, cross-link routing, guide catalog summaries, and indexing |
+| `notebook_links.md` | Website-maintained links to the six interactive Research Guide notebooks |
 | `scripts/render-markdown.mjs` | GitHub-flavored Markdown conversion using Marked |
 | `assets/` | Website styles, behavior, and favicon; copied into the public output |
 | `site-config.json` | Deployment URL configuration and website metadata |
 | `verification/` | Current design QA evidence, screenshots, and check results; never deployed |
 
-Resource lists are generated from upstream Markdown. Thousands of links do not need a second manual copy. New H2 sections in the broad collections become pages automatically. A changed guide catalog requires editorial review of its status and access language; the website deliberately presents the six planned guides as coming soon and does not publish individual guide pages.
+Resource lists are generated from upstream Markdown. Thousands of links do not need a second manual copy. New H2 sections in the broad collections become pages automatically. Research Guide notebook availability is maintained locally in `notebook_links.md`; the upstream repositories remain authoritative for the guide corpora and editorial source material.
 
 ## Repeat the QA checks
 

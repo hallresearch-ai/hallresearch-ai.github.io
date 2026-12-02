@@ -390,14 +390,14 @@
     },
     {
       "query": "labor",
-      "status": "275 results. Showing 30.",
+      "status": "276 results. Showing 30.",
       "count": 30,
       "destinations": [
         "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html",
+        "http://127.0.0.1:8766/guides/index.html#resource-40707fffc1c5",
         "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html#resource-cb406c3ef5ae",
         "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html#resource-3b26346daaab",
-        "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html#resource-708237f70a4a",
-        "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html#resource-e48fa1ab0d05"
+        "http://127.0.0.1:8766/governance/ai-labor-and-social-impact.html#resource-708237f70a4a"
       ]
     },
     {
@@ -739,7 +739,12 @@
       "route": "governance/institutional-ai-governance.html",
       "width": 375,
       "violations": [],
-      "incomplete": []
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 10
+        }
+      ]
     },
     {
       "route": "governance/legal-and-regulatory-materials.html",
