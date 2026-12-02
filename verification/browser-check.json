@@ -378,7 +378,7 @@
     },
     {
       "query": "AI incidents",
-      "status": "100 results. Showing 30.",
+      "status": "132 results. Showing 30.",
       "count": 30,
       "destinations": [
         "http://127.0.0.1:8766/governance/ai-incidents-and-accountability.html",
@@ -450,6 +450,10 @@
     },
     {
       "check": "nested public library contents navigation",
+      "passed": true
+    },
+    {
+      "check": "nested contestability contents navigation",
       "passed": true
     },
     {

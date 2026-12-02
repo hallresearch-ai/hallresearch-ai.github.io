@@ -56,7 +56,8 @@ try {
  results.keyboard.push({check:'resource result navigation',passed:true});
  for(const [route,label] of [
   ['governance/institutional-ai-governance.html','Canada (Public Libraries)'],
-  ['governance/government-and-multilateral-ai-policy-guidance.html','Argentina'],
+  ['governance/government-and-multilateral-ai-policy-guidance.html','Public-Sector AI Procurement'],
+  ['governance/ai-incidents-and-accountability.html','Cases and Case-Law Resources'],
   ['assessment/assessment-and-implementation-guidance.html','Safety, Security, and Incident Response'],
   ['assessment/technical-resources.html','LLM and Agent Tracing, Evaluation, and Observability']
  ]) {
@@ -77,6 +78,16 @@ try {
  await libraryLink.click();
  if(!page.url().includes('institutional-ai-governance.html#public-library-guidance-canada')||!await page.locator('#public-library-guidance-canada').count())throw new Error('Public library source contents navigation failed');
  results.keyboard.push({check:'nested public library contents navigation',passed:true});
+ await page.goto(base+'governance/index.html');
+ await page.locator('.full-index>summary').click();
+ const contestDetails=page.locator('.full-index details').filter({hasText:'Browse contestability and redress resources'}).first();
+ if(!await contestDetails.count())throw new Error('Missing contestability source contents dropdown');
+ await contestDetails.locator('summary').click();
+ const contestLink=contestDetails.getByRole('link',{name:'Cases and Case-Law Resources',exact:true});
+ if(!await contestLink.count())throw new Error('Missing contestability source contents link');
+ await contestLink.click();
+ if(!page.url().includes('ai-incidents-and-accountability.html#cases-and-case-law-resources')||!await page.locator('#cases-and-case-law-resources').count())throw new Error('Contestability source contents navigation failed');
+ results.keyboard.push({check:'nested contestability contents navigation',passed:true});
  await page.goto(base+'search.html?q=labor');await page.waitForSelector('.result');
  const before=await page.locator('.result').count();await page.locator('#more-results').click();
  const after=await page.locator('.result').count();if(after<=before)throw new Error('Search pagination failed');

@@ -1,6 +1,6 @@
 {
-  "sha": "19fdb603192583a02343b61307ace0ae0cd5bb6e",
-  "url": "https://api.github.com/repos/hallresearch-ai/ai_governance_policy_resources/git/trees/19fdb603192583a02343b61307ace0ae0cd5bb6e",
+  "sha": "c128ed97dc9344a945894fb02f41ebabaa695b6f",
+  "url": "https://api.github.com/repos/hallresearch-ai/ai_governance_policy_resources/git/trees/c128ed97dc9344a945894fb02f41ebabaa695b6f",
   "tree": [
     {
       "path": "Code-of-Conduct.md",
@@ -30,9 +30,9 @@
       "path": "README.md",
       "mode": "100644",
       "type": "blob",
-      "sha": "de3d13fc317194ed9e036faa7ee24f22db167aee",
-      "size": 366842,
-      "url": "https://api.github.com/repos/hallresearch-ai/ai_governance_policy_resources/git/blobs/de3d13fc317194ed9e036faa7ee24f22db167aee"
+      "sha": "7ce9ce9b8656d16b0544780df2dae19844efde2a",
+      "size": 389502,
+      "url": "https://api.github.com/repos/hallresearch-ai/ai_governance_policy_resources/git/blobs/7ce9ce9b8656d16b0544780df2dae19844efde2a"
     }
   ],
   "truncated": false
