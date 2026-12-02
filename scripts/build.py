@@ -14,6 +14,7 @@ import subprocess
 import unicodedata
 from urllib.parse import quote, unquote, urlsplit
 from lxml import etree, html
+from guide_overlay import GUIDE_SLUGS, apply_notebook_overlay, catalog_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / 'content/upstream'
@@ -27,7 +28,6 @@ REPO_CHECKED = {item['repo']: item.get('checked_at_utc', MANIFEST['checked_at_ut
 BRANCHES = {
     'ai_governance_policy_resources': ('governance', 'AI Governance and Policy Resources', 'AI governance, public policy, law, institutional guidance, incidents, accountability, labor, and social impact.'),
     'ai_assessment_implementation_resources': ('assessment', 'AI Assessment and Implementation Resources', 'Responsible machine learning assessment, implementation, evaluation, auditing, testing, tooling, documentation, and education.')}
-GUIDE_SLUGS = ['governing-ai-agents', 'adversarial-testing', 'evidence-ai-performance', 'learning-from-ai-failures', 'ai-risk-management', 'ai-and-labor']
 DOCUMENTS, DOC_URLS, HEADING_URLS, PAGES, NOTES = {}, {}, {}, {}, []
 REPOS = {p.name: json.loads((p / 'repository.json').read_text()) for p in UPSTREAM.iterdir() if p.is_dir()}
 TREES = {name: {x['path']: x for x in json.loads((UPSTREAM / name / 'tree.json').read_text())['tree']} for name in REPOS}
@@ -139,7 +139,7 @@ def init_sources():
                     if previous is None: parent.text = (parent.text or '') + a.tail
                     else: previous.tail = (previous.tail or '') + a.tail
                 parent.remove(a)
-        DOCUMENTS[key] = doc
+        DOCUMENTS[key] = apply_notebook_overlay(doc, key)
 
 def parts(doc):
     sections, intro, current = [], [], None
@@ -327,14 +327,7 @@ def build_branches():
             add_page(url, st, f'{st}. Curated resources from the {title} branch of the HallResearch.ai Library.', body, area)
 
 def guide_rows():
-    table = DOCUMENTS['ai_research_guides/README.md'].xpath('.//table')[0]
-    rows = []
-    for tr in table.xpath('.//tbody/tr'):
-        cells = tr.findall('td')
-        rows.append({'title': text(cells[1]), 'count': text(cells[2]), 'description': text(cells[3])})
-    if len(rows) != len(GUIDE_SLUGS):
-        raise RuntimeError('Research-guide catalog changed; review the routing before building.')
-    return rows
+    return catalog_rows(DOCUMENTS['ai_research_guides/README.md'])
 
 def build_guides():
     key = 'ai_research_guides/README.md'; rows = guide_rows()
@@ -343,10 +336,10 @@ def build_guides():
     # The GitHub tagline is a subtitle, not a heading below the site title.
     for h in doc.xpath('.//h3'):
         if text(h) == 'Curated pathways through the HallResearch.ai Library': h.tag='p'; h.set('class','source-subtitle')
-    body = head('AI Research Guides', 'Focused research pathways are in development and not yet available.', 'Coming soon', [('AI Research Guides',None)])
+    body = head('AI Research Guides', 'Four interactive research notebooks are available, with two additional guides in development.', 'Research Guides', [('AI Research Guides',None)])
     body += '<div class="content-layout">' + sidebar('Research Guides', [('Guide catalog', 'guides/index.html', True)])
-    body += '<article class="prose"><p class="notice guide-coming-soon"><strong>Coming soon.</strong> The AI Research Guides are under construction and have not yet been released. The catalog below previews the planned initial collection; guide content and public access will be added as each guide is completed.</p>' + source_fragment(list(doc), key, remove_title=True) + provenance(key) + '</article></div>'
-    add_page('guides/index.html', 'AI Research Guides — Coming soon', 'Planned topic-focused research guides. Guide content is under construction and not yet available.', body, 'guides')
+    body += '<article class="prose"><p class="notice guide-availability"><strong>Four interactive notebooks are available.</strong> Open them from the catalog below; Google sign-in may be required. Two additional Research Guides remain in development.</p>' + source_fragment(list(doc), key, remove_title=True) + provenance(key) + '</article></div>'
+    add_page('guides/index.html', 'AI Research Guides', 'Four interactive topic-focused research notebooks are available, with two additional guides in development.', body, 'guides')
 
 def build_extra_documents():
     primary={r+'/README.md' for r in BRANCHES}|{'ai_research_guides/README.md','.github/profile/README.md'}
@@ -381,7 +374,7 @@ def build_about():
     body+='<div class="content-layout">'+about_sidebar('cite.html')+'<article class="prose">'+source_fragment(citation_intro,key,citations=True)+citation_examples()+provenance(key)+'</article></div>'
     add_page('cite.html','How to cite the Library','MLA, APA, Chicago, ACM, and BibTeX citation examples for the Library and each main branch.',body,'about')
     body=head('How the Library is maintained','The website presents the research collection maintained in HallResearch.ai’s public repositories.','Curation and publishing',[('About','about.html'),('Methodology',None)])
-    body+='<div class="content-layout">'+about_sidebar('methodology.html')+'''<article class="prose"><h2>Source of truth</h2><p>The three main GitHub repositories remain authoritative. The website preserves their editorial text and resource links while adding browsing, cross-links, and search.</p><h2>Curation</h2><p>The Library is maintained as an ongoing public resource. Suggestions, corrections, and additions continue through the relevant repository’s issue tracker or pull request process. The Library’s <a href="about.html#maintenance-and-contributions">maintenance and contributions note</a> includes its AI-assistance disclosure.</p><h2>Publication status</h2><p>Archived collections remain labelled. AI Research Guides are clearly marked as coming soon: their planned catalog is visible, but guide content is not yet available.</p><h2>Search</h2><p>Search covers the Governance and Assessment collections and the Research Guide catalog. Results identify their Library context, link to the matching item on the site, and provide the resource’s original URL. Archived items can be filtered separately.</p><h2>Source freshness</h2>'''+f'<p>Source repositories may be refreshed independently. The latest snapshot update was {CHECKED} (UTC), and each source page records its repository’s snapshot date. Subsequent repository changes will appear after the relevant source is updated. See the <a href="library-overview.html">Library overview</a> for scope and maintenance information.</p><h2>Website adaptation</h2><p>This website uses automated tooling to inspect and transform public source files. The source repositories’ own editorial disclosures are preserved; website navigation and orientation text are presentation additions.</p></article></div>'
+    body+='<div class="content-layout">'+about_sidebar('methodology.html')+'''<article class="prose"><h2>Source of truth</h2><p>The three main GitHub repositories remain authoritative. The website preserves their editorial text and resource links while adding browsing, cross-links, search, and a local Research Guide notebook-availability overlay.</p><h2>Curation</h2><p>The Library is maintained as an ongoing public resource. Suggestions, corrections, and additions continue through the relevant repository’s issue tracker or pull request process. The Library’s <a href="about.html#maintenance-and-contributions">maintenance and contributions note</a> includes its AI-assistance disclosure.</p><h2>Publication status</h2><p>Archived collections remain labelled. Four interactive Research Guide notebooks are available, while two additional guides remain in development. Google sign-in may be required to open the notebooks.</p><h2>Search</h2><p>Search covers the Governance and Assessment collections and the Research Guide catalog. Results identify their Library context, link to the matching item on the site, and provide the resource’s original URL. Archived items can be filtered separately.</p><h2>Source freshness</h2>'''+f'<p>Source repositories may be refreshed independently. The latest snapshot update was {CHECKED} (UTC), and each source page records its repository’s snapshot date. Subsequent repository changes will appear after the relevant source is updated. See the <a href="library-overview.html">Library overview</a> for scope and maintenance information.</p><h2>Website adaptation</h2><p>This website uses automated tooling to inspect and transform public source files. The source repositories’ own editorial disclosures are preserved; website navigation, orientation text, and notebook-availability links are presentation additions maintained in this website repository.</p></article></div>'
     add_page('methodology.html','Methodology','The website’s authoritative sources, content preservation, search, publication status, source freshness, and adaptation disclosure.',body,'about')
 
 def build_home():
@@ -408,17 +401,18 @@ def build_home():
             display='Archived Assessment Materials' if st=='Archived' else st
             body+=f'<a class="catalog-row'+(' archived-row' if archived else '')+f'" href="{area}/{slug(st)}.html"><span class="row-number" aria-hidden="true">{number}.{i:02}</span><div class="row-content"><h4>{esc(display)}</h4><span class="row-description">{esc(description)}</span></div><span class="row-count"><strong>{links:,}</strong><span>source links</span></span><span class="row-arrow" aria-hidden="true">↗</span></a>'
         body+='</div></section>'
-    body+='''<section class="catalog-group guide-group" aria-labelledby="catalog-guides"><div class="catalog-group-head"><h3 id="catalog-guides"><span class="group-number" aria-hidden="true">03</span><a href="guides/index.html">AI Research Guides — Coming soon</a></h3><a class="group-link" href="guides/index.html">Preview catalog <span aria-hidden="true">↗</span></a></div><p class="notice guide-coming-soon"><strong>Not yet available.</strong> The initial Research Guide collection is under construction. These topics preview what is coming first.</p><div class="guide-preview-list">'''
-    for row,route in zip(guide_rows(),GUIDE_SLUGS):
-        provisional='[INSERT' in row['title'];display=re.sub(r'\s+(and|&)$','',row['title'].split('[')[0].strip())
-        body+=f'<div class="guide-preview"><div class="guide-preview-main"><h4>{esc(display)}</h4><span class="row-description">{esc(row["description"])}</span></div><span class="guide-state">'+('Title pending · ' if provisional else '')+'Coming soon</span></div>'
+    body+='''<section class="catalog-group guide-group" aria-labelledby="catalog-guides"><div class="catalog-group-head"><h3 id="catalog-guides"><span class="group-number" aria-hidden="true">03</span><a href="guides/index.html">AI Research Guides</a></h3><a class="group-link" href="guides/index.html">Browse guides <span aria-hidden="true">↗</span></a></div><p class="notice guide-availability"><strong>Four interactive notebooks are available.</strong> Two additional guides remain in development. Google sign-in may be required.</p><div class="guide-preview-list">'''
+    for row in guide_rows():
+        heading = f'<a href="{esc(row["notebook_url"])}">{esc(row["title"])}</a>' if row['notebook_url'] else esc(row['title'])
+        state = 'Interactive notebook available' if row['notebook_url'] else 'Coming soon'
+        body+=f'<div class="guide-preview"><div class="guide-preview-main"><h4>{heading}</h4><span class="row-description">{esc(row["description"])}</span></div><span class="guide-state">{state}</span></div>'
     body+='</div></section><details class="home-orientation"><summary>How the Library is organized</summary><div>'+source_fragment(how['nodes'],key)+'</div></details></section>'
     add_page('index.html','HallResearch.ai Library',CONFIG['description'],body,'home')
 
 def build_search_and_404():
-    body=head('Search the Library','Find resources across Governance, Assessment, and the forthcoming Research Guide catalog.','Search',[('Search',None)])+'''<section class="search-page"><form id="search-form" action="search.html" method="get" role="search"><label for="q">Search terms</label><div class="search-box"><input id="q" name="q" type="search" placeholder="Try prompt injection or university policy"><button type="submit">Search</button></div><div class="search-filters"><label for="area">Library area<select id="area" name="area"><option value="">All areas</option><option value="governance">Governance and Policy</option><option value="assessment">Assessment and Implementation</option><option value="guides">Research Guides — Coming soon</option></select></label><label class="checkbox-label"><input id="include-archived" type="checkbox" checked>Include archived material</label></div></form><p id="search-status" role="status" aria-live="polite">Loading search…</p><div id="results" class="results" role="region" aria-label="Search results"></div><button id="more-results" type="button" hidden>Show more results</button><button id="retry-search" type="button" hidden>Retry loading search</button><noscript><p>Search needs JavaScript. Browse <a href="governance/index.html">Governance</a>, <a href="assessment/index.html">Assessment</a>, or preview the <a href="guides/index.html">forthcoming Research Guides</a>.</p></noscript></section>'''
-    add_page('search.html','Search the Library','Search curated AI governance, policy, assessment, implementation, and forthcoming Research Guide resources.',body,'search',noindex=True)
-    body=head('Page not found','The requested page could not be found.','404',[('Page not found',None)])+'''<section class="wrap"><p><a class="button" href="index.html">Return to the Library</a></p><p>Browse <a href="governance/index.html">Governance</a>, <a href="assessment/index.html">Assessment</a>, or preview the <a href="guides/index.html">forthcoming Research Guides</a>.</p><form class="hero-search" action="search.html" method="get" role="search"><label class="sr-only" for="missing-query">Search the Library</label><input id="missing-query" type="search" name="q" required><button type="submit">Search</button></form></section>'''
+    body=head('Search the Library','Find resources across Governance, Assessment, and the Research Guide catalog.','Search',[('Search',None)])+'''<section class="search-page"><form id="search-form" action="search.html" method="get" role="search"><label for="q">Search terms</label><div class="search-box"><input id="q" name="q" type="search" placeholder="Try prompt injection or university policy"><button type="submit">Search</button></div><div class="search-filters"><label for="area">Library area<select id="area" name="area"><option value="">All areas</option><option value="governance">Governance and Policy</option><option value="assessment">Assessment and Implementation</option><option value="guides">Research Guides</option></select></label><label class="checkbox-label"><input id="include-archived" type="checkbox" checked>Include archived material</label></div></form><p id="search-status" role="status" aria-live="polite">Loading search…</p><div id="results" class="results" role="region" aria-label="Search results"></div><button id="more-results" type="button" hidden>Show more results</button><button id="retry-search" type="button" hidden>Retry loading search</button><noscript><p>Search needs JavaScript. Browse <a href="governance/index.html">Governance</a>, <a href="assessment/index.html">Assessment</a>, or the <a href="guides/index.html">Research Guides</a>.</p></noscript></section>'''
+    add_page('search.html','Search the Library','Search curated AI governance, policy, assessment, implementation, and Research Guide resources.',body,'search',noindex=True)
+    body=head('Page not found','The requested page could not be found.','404',[('Page not found',None)])+'''<section class="wrap"><p><a class="button" href="index.html">Return to the Library</a></p><p>Browse <a href="governance/index.html">Governance</a>, <a href="assessment/index.html">Assessment</a>, or the <a href="guides/index.html">Research Guides</a>.</p><form class="hero-search" action="search.html" method="get" role="search"><label class="sr-only" for="missing-query">Search the Library</label><input id="missing-query" type="search" name="q" required><button type="submit">Search</button></form></section>'''
     add_page('404.html','Page not found','The requested Library page could not be found.',body,noindex=True)
 
 def relative_urls(raw,path):
@@ -438,7 +432,7 @@ def write_pages():
     if OUT.exists():shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copytree(ROOT/'assets',OUT/'assets',ignore=shutil.ignore_patterns('search-index.json'))
-    nav_items=[('home','Home','index.html'),('governance','Governance','governance/index.html'),('assessment','Assessment','assessment/index.html'),('guides','Research Guides — Coming soon','guides/index.html'),('about','About','about.html'),('search','Search','search.html')]
+    nav_items=[('home','Home','index.html'),('governance','Governance','governance/index.html'),('assessment','Assessment','assessment/index.html'),('guides','Research Guides','guides/index.html'),('about','About','about.html'),('search','Search','search.html')]
     for path,p in PAGES.items():
         nav='<header class="site-header"><div class="nav"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="Hall Research"><span class="brand-library">Library</span></a><p class="masthead-note">Curated by Patrick Hall &amp; Daniel Atherton</p><button class="mobile-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>Browse</button></div></header><div class="catalog-shell"><aside class="catalog-rail"><nav class="nav-links" id="main-navigation" aria-label="Main navigation"><p class="rail-label">The collection</p>'
         rail_numbers={'governance':'01','assessment':'02','guides':'03'}

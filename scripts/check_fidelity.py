@@ -6,11 +6,14 @@ import json,re,subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 from lxml import html
+from guide_overlay import apply_notebook_overlay
 ROOT=Path(__file__).resolve().parents[1]
 manifest=json.loads((ROOT/'content/source-manifest.json').read_text())
 sources={item['repo']+'/'+f['path']:(ROOT/'content/upstream'/item['repo']/f['path']).read_text() for item in manifest['repositories'] for f in item['files'] if f['path'].lower().endswith('.md')}
 raw=json.loads(subprocess.run(['node','scripts/render-markdown.mjs'],input=json.dumps(sources),text=True,capture_output=True,check=True,cwd=ROOT).stdout)
 documents={k:html.fragment_fromstring(v,create_parent='div') for k,v in raw.items()}
+for key,document in documents.items():
+ apply_notebook_overlay(document,key)
 # Ignore only the shields.io badge separator removed from public presentation.
 for document in documents.values():
  for img in document.xpath('.//img'):

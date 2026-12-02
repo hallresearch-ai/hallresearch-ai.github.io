@@ -68,6 +68,19 @@ try {
   if(!href?.startsWith('#')||!await page.locator(href).count())throw new Error('Invalid local contents target: '+label);
  }
  results.keyboard.push({check:'updated source contents and section anchors',passed:true});
+ await page.goto(base+'guides/index.html');
+ const notebookLinks=page.locator('.guide-notebook-link');
+ if(await notebookLinks.count()!==4)throw new Error('Research Guide notebook link count is not four');
+ const notebookHrefs=await notebookLinks.evaluateAll(nodes=>nodes.map(node=>node.href));
+ if(notebookHrefs.some(href=>new URL(href).hostname!=='notebook.google.com'))throw new Error('Unexpected Research Guide notebook host');
+ if(await page.locator('.guide-table-status',{hasText:'Interactive notebook available'}).count()!==4)throw new Error('Research Guide available-status count is not four');
+ if(await page.locator('.guide-table-status',{hasText:'Coming soon'}).count()!==2)throw new Error('Research Guide coming-soon count is not two');
+ if((await page.locator('#main-navigation').innerText()).includes('Coming soon'))throw new Error('Research Guide navigation still labels the full collection coming soon');
+ await page.goto(base+'index.html');
+ if(await page.locator('.guide-preview h4 a').count()!==4)throw new Error('Homepage notebook link count is not four');
+ if(await page.locator('.guide-state',{hasText:'Interactive notebook available'}).count()!==4)throw new Error('Homepage available-guide count is not four');
+ if(await page.locator('.guide-state',{hasText:'Coming soon'}).count()!==2)throw new Error('Homepage coming-soon guide count is not two');
+ results.keyboard.push({check:'Research Guide notebook availability',passed:true});
  await page.goto(base+'governance/index.html');
  await page.locator('.full-index>summary').click();
  const libraryDetails=page.locator('.full-index details').filter({hasText:'Browse public library guidance by country and region'}).first();

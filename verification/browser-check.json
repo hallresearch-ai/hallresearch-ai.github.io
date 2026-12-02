@@ -449,6 +449,10 @@
       "passed": true
     },
     {
+      "check": "Research Guide notebook availability",
+      "passed": true
+    },
+    {
       "check": "nested public library contents navigation",
       "passed": true
     },
